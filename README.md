@@ -51,3 +51,80 @@ The application allows users to submit leads through a public landing page and p
 ## Data Model
 
 ### User
+
+
+- name
+- email
+- password
+
+### Lead
+
+- name
+- email
+- budget
+- message
+- status
+- createdAt
+- updatedAt
+
+## Authentication
+
+Admin authentication uses JWT.
+
+After successful login:
+
+- JWT token is generated
+- Token is stored in an HTTP-only cookie
+- Protected routes verify the token before allowing access
+
+## Installation
+
+### Backend
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+### Frontend
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+## Environment Variables
+
+Backend
+
+```
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
+
+## Live Demo
+
+Landing Page:
+
+https://leaddesk-mini-1-ze6a.onrender.com
+
+Admin:
+https://leaddesk-mini-1-ze6a.onrender.com/admin
+
+
+
+## Test Credentials
+
+Email:
+
+```
+admin@gmail.com
+```
+
+Password:
+
+```
+Admin@12345
+```
