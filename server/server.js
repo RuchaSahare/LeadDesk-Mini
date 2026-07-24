@@ -22,10 +22,9 @@ app.set("trust proxy", 1);
 // CORS
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://greencart123.netlify.app", // Replace with your Vercel URL after deployment
-    ],
+    origin:
+      "https://leaddesk-mini-1-ze6a.onrender.com"
+    ,
     credentials: true,
   })
 );
