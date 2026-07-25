@@ -1,9 +1,10 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
-
+import ProtectedRoute from "./components/ProtectedRoute";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -20,6 +21,7 @@ const App = () => {
       <main className="flex-1 px-6 md:px-16 lg:px-24">
 
         <Routes>
+
           <Route
             path="/"
             element={<Home />}
@@ -32,8 +34,13 @@ const App = () => {
 
           <Route
             path="/admin"
-            element={<Admin />}
+            element={
+              <ProtectedRoute>
+                <Admin />
+              </ProtectedRoute>
+            }
           />
+
         </Routes>
 
       </main>
