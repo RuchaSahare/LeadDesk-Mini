@@ -1,5 +1,6 @@
 import "dotenv/config";
-
+import path from "path";
+import { fileURLToPath } from "url";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -13,6 +14,10 @@ const app = express();
 
 const PORT = process.env.PORT || 4000;
 
+// ES Module dirname
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 // Connect MongoDB
 await connectDB();
 
@@ -22,9 +27,7 @@ app.set("trust proxy", 1);
 // CORS
 app.use(
   cors({
-    origin:
-      "https://leaddesk-mini-1-ze6a.onrender.com"
-    ,
+    origin: "https://leaddesk-mini-1-ze6a.onrender.com",
     credentials: true,
   })
 );
@@ -33,14 +36,17 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-// Test Route
-app.get("/", (req, res) => {
-  res.send("LeadDesk API is Working");
-});
-
 // API Routes
 app.use("/api/auth", authRouter);
 app.use("/api/leads", leadRouter);
+
+// Serve React Build
+app.use(express.static(path.join(__dirname, "public")));
+
+// Handle all non-API routes
+app.get(/^(?!\/api).*/, (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
 
 // Start Server
 app.listen(PORT, "0.0.0.0", () => {
